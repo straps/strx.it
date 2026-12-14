@@ -1,6 +1,7 @@
 import { Icon } from "~/components/icons";
 import { ButtonLink, Container, Section, cardClass, cx } from "~/components/ui";
 
+import { CertificatesSection } from "./certificates-section";
 import type { AccountStatus, AurumAccount, AurumAccountsSnapshot } from "./accounts-types";
 
 const pct = (v: number | null | undefined, digits = 2) =>
@@ -212,6 +213,8 @@ export function AccountsPage({ snapshot }: { snapshot: AurumAccountsSnapshot }) 
           </ButtonLink>
         </div>
       </Section>
+
+      <CertificatesSection />
     </>
   );
 }
