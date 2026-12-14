@@ -91,12 +91,27 @@ export const aurum = {
     eyebrow: "certificates",
     title: "Recognised by the prop firms",
     intro:
-      "Prop firms award a certificate when a trader completes an evaluation. This one comes from FundedNext, for a Stellar 2-Step challenge.",
-    image: "/trading/fundednext-elite-trader-certificate.webp",
-    alt: "FundedNext Certificate of Appreciation presented to Francesco Strappini, officially a FundedNext Elite Trader, Stellar 2-Step Challenge P1 6K, issued on 20 November 2026.",
-    caption: "FundedNext Elite Trader · Stellar 2-Step Challenge P1 · 6K · issued 20 Nov 2026",
-    linkLabel: "FundedNext",
-    linkHref: "https://fundednext.com/",
+      "Prop firms issue a certificate when a trader passes an evaluation or receives a payout. Each one can be checked on the firm's site.",
+    items: [
+      {
+        image: "/trading/fundingpips-reward-certificate-2026-12-14.webp",
+        width: 767,
+        height: 1088,
+        alt: "FundingPips Performance Reward certificate of 160 USD presented to Francesco S, 2 Step Flex account, size 10,000 USD, issued on 14 December 2026.",
+        caption: "FundingPips · first payout · 160 USD · 2 Step Flex 10K · 14 Dec 2026",
+        linkLabel: "Verify on FundingPips",
+        linkHref: "https://app.fundingpips.com/certificates/verify/eafb92f2-d58d-463b-98a2-b8e14de71a6b",
+      },
+      {
+        image: "/trading/fundednext-elite-trader-certificate.webp",
+        width: 1600,
+        height: 1113,
+        alt: "FundedNext Certificate of Appreciation presented to Francesco Strappini, officially a FundedNext Elite Trader, Stellar 2-Step Challenge P1 6K, issued on 20 November 2026.",
+        caption: "FundedNext Elite Trader · Stellar 2-Step Challenge P1 · 6K · 20 Nov 2026",
+        linkLabel: "FundedNext",
+        linkHref: "https://fundednext.com/",
+      },
+    ],
   },
 
   cta: {
