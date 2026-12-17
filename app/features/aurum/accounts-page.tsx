@@ -2,7 +2,7 @@ import { Icon } from "~/components/icons";
 import { ButtonLink, Container, Section, cardClass, cx } from "~/components/ui";
 
 import { CertificatesSection } from "./certificates-section";
-import type { AccountStatus, AurumAccount, AurumAccountsSnapshot } from "./accounts-types";
+import type { AccountPayout, AccountStatus, AurumAccount, AurumAccountsSnapshot } from "./accounts-types";
 
 const pct = (v: number | null | undefined, digits = 2) =>
   v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(digits)}%`;
@@ -32,17 +32,29 @@ function Bar({ value, className }: { value: number; className: string }) {
   );
 }
 
-function Spark({ points }: { points: { pnl_pct: number }[] }) {
+function Spark({ points, payouts }: { points: { date: string; pnl_pct: number }[]; payouts?: AccountPayout[] }) {
   if (points.length < 2) return null;
   const w = 120, h = 32;
   const vals = points.map((p) => p.pnl_pct);
   const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = hi - lo || 1;
-  const xy = vals.map((v, i) => `${(i / (vals.length - 1)) * w},${h - ((v - lo) / span) * h}`).join(" ");
+  const x = (i: number) => (i / (vals.length - 1)) * w;
+  const y = (v: number) => h - ((v - lo) / span) * h;
+  const xy = vals.map((v, i) => `${x(i)},${y(v)}`).join(" ");
   const last = vals[vals.length - 1];
+  // A payout is marked on the first point at or after its date (history is sampled, not daily).
+  const marks = (payouts ?? [])
+    .map((p) => points.findIndex((q) => q.date >= p.date))
+    .filter((i) => i >= 0);
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-8 w-30" aria-hidden="true">
-      <line x1="0" x2={w} y1={h - ((0 - lo) / span) * h} y2={h - ((0 - lo) / span) * h} className="stroke-border" strokeDasharray="2 3" />
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-8 w-30 overflow-visible" role="img" aria-label={marks.length ? "Result history, payouts marked" : "Result history"}>
+      <line x1="0" x2={w} y1={y(0)} y2={y(0)} className="stroke-border" strokeDasharray="2 3" />
       <polyline points={xy} fill="none" strokeWidth="2" className={last >= 0 ? "stroke-gain" : "stroke-loss"} />
+      {marks.map((i) => (
+        <g key={i}>
+          <line x1={x(i)} x2={x(i)} y1="0" y2={h} className="stroke-accent" strokeWidth="1" strokeDasharray="2 2" />
+          <circle cx={x(i)} cy={y(vals[i])} r="3.5" className="fill-accent stroke-bg" strokeWidth="1.5" />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -76,8 +88,23 @@ function AccountCard({ a }: { a: AurumAccount }) {
               <span className={cx("font-mono text-3xl font-bold", tone(a.pnl_pct))}>{pct(a.pnl_pct)}</span>
               {a.pnl != null && <span className={cx("font-mono text-sm", tone(a.pnl))}>{signedMoney(a.pnl, a.currency)}</span>}
             </div>
-            <Spark points={a.history} />
+            <Spark points={a.history} payouts={a.payouts} />
           </div>
+
+
+          {a.payouts && a.payouts.length > 0 && (
+            <div className="flex items-start gap-3 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2.5 text-xs">
+              <Icon name="banknote" size={20} className="mt-0.5 shrink-0 text-accent" />
+              <div className="flex flex-col gap-1">
+                <span className="font-mono font-semibold text-fg">
+                  {a.payouts.length === 1 ? "Payout paid" : `${a.payouts.length} payouts paid`} · {money(a.payouts_total ?? 0, a.currency)}
+                </span>
+                <span className="text-muted">
+                  {a.payouts.map((p) => dateLabel(p.date)).join(", ")}. The drop in the chart is this withdrawal, not a loss: it is already added back to the result above.
+                </span>
+              </div>
+            </div>
+          )}
 
           {a.kind === "prop" ? (
             <div className="flex flex-col gap-3 font-mono text-xs">

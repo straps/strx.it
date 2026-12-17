@@ -9,6 +9,12 @@ export interface AccountPoint {
   pnl_pct: number;
 }
 
+export interface AccountPayout {
+  date: string; // YYYY-MM-DD
+  gross_usd: number; // left the balance, added back to the result
+  net_usd?: number | null; // credited to the trader after the profit split
+}
+
 export interface AurumAccount {
   key: string;
   login: string; // masked, e.g. •••850
@@ -40,6 +46,9 @@ export interface AurumAccount {
   max_dd_pct?: number | null;
   dd_now_pct?: number | null;
   note?: string;
+  /** Paid payouts: money that left the balance. The publisher adds them back to pnl/pnl_pct. */
+  payouts?: AccountPayout[];
+  payouts_total?: number | null;
   /** Clause shown under the header of the card (e.g. the account is part of a growth programme). */
   program_note?: string;
   history: AccountPoint[];

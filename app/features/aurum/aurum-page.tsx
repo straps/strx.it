@@ -99,7 +99,9 @@ function MonthGrid({ months }: { months: MonthReturn[] }) {
 export function AurumPage({ snapshot }: { snapshot: AurumSnapshot }) {
   const live = snapshot.live;
   const bt = snapshot.backtest;
-  const maxYear = Math.max(...bt.years.map((y) => Math.abs(y.pct)));
+  // Log scale: bar width follows ln(1 + return), so a +25% year is not dwarfed by a +238% one.
+  const logScale = (pctValue: number) => Math.abs(Math.log1p(pctValue / 100));
+  const maxYear = Math.max(...bt.years.map((y) => logScale(y.pct)));
 
   return (
     <>
@@ -188,13 +190,15 @@ export function AurumPage({ snapshot }: { snapshot: AurumSnapshot }) {
               <div className="h-2.5 rounded-full bg-surface">
                 <div
                   className={cx("h-full rounded-full", y.pct >= 0 ? "bg-gain" : "bg-loss")}
-                  style={{ width: `${Math.max(2, (Math.abs(y.pct) / maxYear) * 100)}%` }}
+                  style={{ width: `${Math.max(2, (logScale(y.pct) / maxYear) * 100)}%` }}
                 />
               </div>
               <span className={cx("text-right", tone(y.pct))}>{pct(y.pct)}</span>
             </div>
           ))}
-          <p className="m-0 pt-2 text-xs text-muted">* to November. {aurum.backtest.note}</p>
+          <p className="m-0 pt-2 text-xs text-muted">
+            * to November. Bar length is on a logarithmic scale (it follows ln(1 + return)), so a +25% year is read next to a +238% one without being flattened: lengths show growth rates, not raw percentages. {aurum.backtest.note}
+          </p>
         </div>
         <p className="m-0 text-sm text-muted">{bt.tester}</p>
       </Section>
