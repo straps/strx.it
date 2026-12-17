@@ -2,6 +2,13 @@ import type { SVGProps } from "react";
 
 /** Lucide-style stroke icons, inlined to keep the bundle dependency-free. */
 const paths = {
+  banknote: (
+    <>
+      <rect width="20" height="12" x="2" y="6" rx="2" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M6 12h.01M18 12h.01" />
+    </>
+  ),
   menu: (
     <>
       <line x1="4" x2="20" y1="6" y2="6" />
