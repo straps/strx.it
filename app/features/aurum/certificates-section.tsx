@@ -21,7 +21,7 @@ export function CertificatesSection({ className }: { className?: string }) {
             />
             <figcaption className="flex flex-col gap-1 text-sm text-muted">
               <span>{item.caption}</span>
-              <ExternalLink href={item.linkHref}>{item.linkLabel}</ExternalLink>
+              {"linkHref" in item && <ExternalLink href={item.linkHref}>{item.linkLabel}</ExternalLink>}
             </figcaption>
           </figure>
         ))}
