@@ -100,7 +100,10 @@ function AccountCard({ a }: { a: AurumAccount }) {
                   {a.payouts.length === 1 ? "Payout paid" : `${a.payouts.length} payouts paid`} · {money(a.payouts_total ?? 0, a.currency)}
                 </span>
                 <span className="text-muted">
-                  {a.payouts.map((p) => dateLabel(p.date)).join(", ")}. The drop in the chart is this withdrawal, not a loss: it is already added back to the result above.
+                  {a.payouts.map((p) => dateLabel(p.date)).join(", ")}.{" "}
+                  {a.payouts.every((p) => p.credited)
+                    ? "Credited to the account balance, already inside the result above."
+                    : "The drop in the chart is this withdrawal, not a loss: it is already added back to the result above."}
                 </span>
               </div>
             </div>
