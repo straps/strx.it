@@ -111,6 +111,13 @@ export const aurum = {
         linkLabel: "FundedNext",
         linkHref: "https://fundednext.com/",
       },
+      {
+        image: "/trading/axi-select-payout-certificate-2026-12.webp",
+        width: 1600,
+        height: 1132,
+        alt: "Axi Select Monthly Payout certificate presented to Francesco Strappini: received a payout of 35.05 USD, December 2026, Seed stage, signed by the Head of Axi Select and the Axi CEO.",
+        caption: "Axi Select · monthly payout · 35.05 USD · Seed stage · Dec 2026",
+      },
     ],
   },
 
