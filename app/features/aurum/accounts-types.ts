@@ -13,6 +13,7 @@ export interface AccountPayout {
   date: string; // YYYY-MM-DD
   gross_usd: number; // left the balance, added back to the result
   net_usd?: number | null; // credited to the trader after the profit split
+  credited?: boolean; // paid INTO this balance (e.g. Axi performance fee): nothing left the account, no drop in the chart
 }
 
 export interface AurumAccount {
